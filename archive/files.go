@@ -21,12 +21,13 @@ import (
 	"crypto/sha1"
 	"encoding/xml"
 	"fmt"
-	"github.com/getsolus/libeopkg/shared"
 	"io"
 	"os"
 	"path/filepath"
 	"strconv"
 	"syscall"
+
+	"github.com/getsolus/libeopkg/shared"
 )
 
 // File is the idoimatic representation of the XML <File> node
@@ -46,8 +47,8 @@ type File struct {
 	Path      string
 	Type      shared.FileType
 	Size      int64    `xml:",omitempty"`
-	UID       int      `xml:"UID,omitempty"`
-	GID       int      `xml:"GID,omitempty"`
+	UID       int      `xml:"Uid,omitempty"`
+	GID       int      `xml:"Gid,omitempty"`
 	Mode      FileMode `xml:",omitempty"`
 	Hash      string   `xml:",omitempty"`
 	Permanent string   `xml:",omitempty"`
@@ -56,7 +57,7 @@ type File struct {
 // Equal checks if one file is identical to another
 func (f *File) Equal(other *File) bool {
 	return f.Path == other.Path && f.Type == other.Type && f.Size == other.Size &&
-		f.UID == other.UID && other.GID == other.GID && f.Mode == other.Mode &&
+		f.UID == other.UID && f.GID == other.GID && f.Mode == other.Mode &&
 		f.Hash == other.Hash && f.Permanent == other.Permanent
 }
 
@@ -163,11 +164,11 @@ func (fs *Files) Diff(other *Files) (modified, removed *Files) {
 			if curr.Path != next.Path {
 				continue
 			}
+			found = true
 			if !curr.Equal(next) {
 				modified.File = append(modified.File, next)
-				found = true
-				break
 			}
+			break
 		}
 		if !found {
 			removed.File = append(removed.File, curr)
@@ -177,7 +178,7 @@ func (fs *Files) Diff(other *Files) (modified, removed *Files) {
 	for _, next := range other.File {
 		found := false
 		for _, curr := range fs.File {
-			if next.Equal(curr) {
+			if next.Path == curr.Path {
 				found = true
 				break
 			}
