@@ -16,6 +16,13 @@
 
 package shared
 
+// Action represents an action to take upon applying an update, such as restarting
+// the system.
+type Action struct {
+	Value   string `xml:",chardata"`              // i.e. "systemRestart"
+	Package string `xml:"package,attr,omitempty"` // i.e. package="kernel"
+}
+
 // An Update forms part of a package's history, describing the version, release,
 // etc, for each release of the package.
 type Update struct {
@@ -30,4 +37,6 @@ type Update struct {
 		Value string `xml:",cdata"`
 	}
 	Email string
+
+	Requires *[]Action `xml:"Requires>Action,omitempty"`
 }
