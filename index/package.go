@@ -35,7 +35,7 @@ type Package struct {
 	History             []shared.Update     `xml:"History>Update"`
 	BuildHost           string
 	Distribution        string
-	DistributionRelease int
+	DistributionRelease string
 	Architecture        string
 	InstalledSize       int
 	PackageSize         int
