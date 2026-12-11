@@ -23,8 +23,8 @@ import (
 // Package represents one of the packages available in a repo
 type Package struct {
 	Name                string
-	Summary             shared.LocalisedField
-	Description         shared.LocalisedField
+	Summary             shared.LocalisedFields
+	Description         shared.LocalisedFields
 	IsA                 string              `xml:",omitempty"`
 	PartOf              string              `xml:",omitempty"`
 	Licenses            []string            `xml:"License"`
@@ -37,8 +37,8 @@ type Package struct {
 	Distribution        string
 	DistributionRelease int
 	Architecture        string
-	InstalledSize       int
-	PackageSize         int
+	InstalledSize       int64
+	PackageSize         int64
 	PackageHash         string
 	PackageURI          string
 	DeltaPackages       *[]Delta `xml:"DeltaPackages>Delta,omitempty"`
