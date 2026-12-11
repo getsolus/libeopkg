@@ -18,9 +18,10 @@ package archive
 
 import (
 	"fmt"
-	"github.com/getsolus/libeopkg/shared"
 	"path/filepath"
 	"strings"
+
+	"github.com/getsolus/libeopkg/shared"
 )
 
 // A Package is the Package section of the metadata file. It contains
@@ -42,7 +43,7 @@ type Package struct {
 	// Binary details
 	BuildHost           string
 	Distribution        string
-	DistributionRelease int
+	DistributionRelease string
 	Architecture        string
 	InstalledSize       int64
 	PackageSize         int64
@@ -74,12 +75,11 @@ func (p *Package) GetVersion() string {
 // For all packages with a source name of 4 or more characters, the path
 // component will be split on this, i.e.:
 //
-//      libr/libreoffice
+//	libr/libreoffice
 //
 // For all other packages, the first letter of the source name is used, i.e.:
 //
-//      n/nano
-//
+//	n/nano
 func (p *Package) GetPathComponent() string {
 	nom := strings.ToLower(p.Source.Name)
 	letter := nom[0:1]
@@ -91,10 +91,10 @@ func (p *Package) GetPathComponent() string {
 
 // DeltaName returns the filename (without extension) of a delta package
 func (p *Package) DeltaName(newRelease int) string {
-	return fmt.Sprintf("%s-%d-%d-%d-%s",
+	return fmt.Sprintf("%s-%d-%d-%s-%s",
 		p.Name,
 		p.GetRelease(),
-		p.GetRelease(),
+		newRelease,
 		p.DistributionRelease,
 		p.Architecture)
 }
