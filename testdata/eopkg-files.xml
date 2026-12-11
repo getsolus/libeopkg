@@ -1,0 +1,24 @@
+<PISI>
+    <Packages>
+        <Package>
+            <Name>nano</Name>
+            <Version>4.7</Version>
+            <Release>118</Release>
+            <Files>
+                <File>usr/bin/nano</File>
+                <File>usr/share/doc/nano/AUTHORS</File>
+                <File>usr/share/man/man1/nano.1.gz</File>
+            </Files>
+        </Package>
+        <Package>
+            <Name>vim</Name>
+            <Version>8.2.1337</Version>
+            <Release>120</Release>
+            <Files>
+                <File>usr/bin/vim</File>
+                <File>usr/bin/vimdiff</File>
+                <File>usr/share/vim/vim82/syntax/nano.vim</File>
+            </Files>
+        </Package>
+    </Packages>
+</PISI>
