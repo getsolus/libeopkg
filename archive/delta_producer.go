@@ -21,11 +21,12 @@ import (
 	"archive/zip"
 	"errors"
 	"fmt"
-	"github.com/getsolus/libeopkg/shared"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/getsolus/libeopkg/shared"
 )
 
 var (
@@ -127,7 +128,6 @@ func (dp *DeltaProducer) produceTarball() (filename string, err error) {
 	outF.Close()
 	// Compress the tarball
 	filename = fmt.Sprintf("%s.xz", installTar)
-	println(filename)
 	err = shared.XzFile(installTar, false)
 	return
 }
@@ -140,20 +140,31 @@ func (dp *DeltaProducer) Copy(dst *tar.Writer, modified *Files) error {
 		return err
 	}
 	// Open the tarball
-	srcTar := filepath.Join(dp.workDir, "delta-install.tar")
+	srcTar := filepath.Join(dp.workDir, "install.tar")
 	f, err := os.Open(srcTar)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
+	// Build a set of the paths we actually need so we can skip the rest
+	wanted := make(map[string]struct{}, len(modified.File))
+	for _, f := range modified.File {
+		wanted[strings.TrimSuffix(f.Path, "/")] = struct{}{}
+	}
 	src := tar.NewReader(f)
 	// Iterate over tarball contents
-	header, err := src.Next()
-	for err != nil && header != nil {
+	for {
+		header, err := src.Next()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return err
+		}
 		// Ensure that we compare things in the same way
 		path := strings.TrimSuffix(header.Name, "/")
-		// Skip anything not in modifed
-		if !modified.HasFile(path) {
+		// Skip anything not in modified
+		if _, ok := wanted[path]; !ok {
 			continue
 		}
 		// Create new entry in the output tarball
@@ -166,13 +177,6 @@ func (dp *DeltaProducer) Copy(dst *tar.Writer, modified *Files) error {
 				return err
 			}
 		}
-		header, err = src.Next()
-	}
-	if err == io.EOF {
-		err = nil
-	}
-	if err != nil {
-		return err
 	}
 	// flush contents to disk
 	return dst.Flush()
