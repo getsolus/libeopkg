@@ -24,4 +24,9 @@ type Dependency struct {
 	ReleaseFrom int `xml:"releaseFrom,attr,omitempty"`
 	ReleaseTo   int `xml:"releaseTo,attr,omitempty"`
 	Release     int `xml:"release,attr,omitempty"`
+
+	// Version based dependencies
+	VersionFrom string `xml:"versionFrom,attr,omitempty"`
+	VersionTo   string `xml:"versionTo,attr,omitempty"`
+	Version     string `xml:"version,attr,omitempty"`
 }
