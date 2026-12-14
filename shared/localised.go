@@ -30,7 +30,7 @@ type LocalisedField struct {
 // FixMissingLocalLanguage should be used on a set of LocalisedField to restore
 // the missing "en" that is required in the very first field set.
 func (fields *LocalisedFields) FixMissingLocalLanguage() {
-	if fields == nil {
+	if fields == nil || len(*fields) == 0 {
 		return
 	}
 	field := &(*fields)[0]
