@@ -50,11 +50,14 @@ func TestRuntimeDeps(t *testing.T) {
 		t.Fatalf("Can't find package 0ad in the index!")
 	}
 
-	found := false;
-	for _, dep := range i.Packages[idx].RuntimeDependencies {
+	found := false
+	if i.Packages[idx].RuntimeDependencies == nil {
+		t.Fatalf("Expected runtime dependencies for 0ad!")
+	}
+	for _, dep := range *i.Packages[idx].RuntimeDependencies {
 		t.Log("dep is", dep.Name)
 		if dep.Name == "glibc" {
-			found = true;
+			found = true
 			break
 		}
 	}
