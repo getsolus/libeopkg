@@ -21,27 +21,4 @@ import (
 )
 
 // Package represents one of the packages available in a repo
-type Package struct {
-	Name                string
-	Summary             shared.LocalisedFields
-	Description         shared.LocalisedFields
-	IsA                 string              `xml:",omitempty"`
-	PartOf              string              `xml:",omitempty"`
-	Licenses            []string            `xml:"License"`
-	RuntimeDependencies []shared.Dependency `xml:"RuntimeDependencies>Dependency,omitempty"`
-	Replaces            *[]string           `xml:"Replaces>Package,omitempty"`
-	Conflicts           *[]string           `xml:"Conflicts>Package,omitempty"`
-	Provides            *shared.Provides    `xml:",omitempty"`
-	History             []shared.Update     `xml:"History>Update"`
-	BuildHost           string
-	Distribution        string
-	DistributionRelease string
-	Architecture        string
-	InstalledSize       int64
-	PackageSize         int64
-	PackageHash         string
-	PackageURI          string
-	DeltaPackages       *[]Delta `xml:"DeltaPackages>Delta,omitempty"`
-	PackageFormat       string
-	Source              shared.Source
-}
+type Package = shared.Package
