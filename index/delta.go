@@ -16,6 +16,10 @@
 
 package index
 
+import (
+	"github.com/getsolus/libeopkg/shared"
+)
+
 // Delta describes a delta package that may be used for an update to save on bandwidth
 // for the users.
 //
@@ -23,9 +27,4 @@ package index
 // each Delta listed with a releaseFrom. If the user is currently using one of the listed
 // releaseFrom IDs in their installation, that delta package will be selected instead of the
 // full package.
-type Delta struct {
-	ReleaseFrom int `xml:"releaseFrom,attr,omitempty"`
-	PackageURI  string
-	PackageSize int64
-	PackageHash string
-}
+type Delta = shared.Delta

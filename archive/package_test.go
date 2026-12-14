@@ -17,9 +17,10 @@
 package archive
 
 import (
-	"github.com/getsolus/libeopkg/shared"
 	"path/filepath"
 	"testing"
+
+	"github.com/getsolus/libeopkg/shared"
 )
 
 // Test a real eopkg and make sure we get the right path from it
